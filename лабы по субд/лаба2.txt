@@ -1,0 +1,183 @@
+CREATE TABLE students (
+  id INT NOT NULL IDENTITY(1,1),
+  surname NVARCHAR(25) NOT NULL,
+  first_name NVARCHAR(25) NOT NULL,
+  second_name NVARCHAR(25),
+  form NVARCHAR(10) NOT NULL DEFAULT 'Очная',
+  faculty NVARCHAR(10) NOT NULL DEFAULT 'Фпм',
+  cours INT NOT NULL DEFAULT 1,
+  all_hours INT DEFAULT NULL,
+  inclass_hours INT DEFAULT NULL,
+  birthday_date DATE,
+  in_date DATE,   
+  exm FLOAT DEFAULT NULL,
+  CONSTRAINT pk_students PRIMARY KEY (id)
+);
+
+INSERT INTO students VALUES
+    (N'Стрынгель',N'К',NULL,N'Заочная',N'Фпк',1,300,100,'19831212','20160901',8),
+    (N'Козлова',N'Д',N'Е',N'Заочная',N'Фпк',2,300,100,'19831012','20150901',8.4),
+    (N'Федоров',N'Н',N'Н',N'Заочная',N'Фпк',3,300,100,'19811207','20140901',7),
+    (N'Рингель',N'П',N'О',N'Заочная',N'Фпк',3,300,100,'19730215','20160901',8),
+    (N'Бежик',N'Н',N'Н',N'Вечерняя',N'Фпк',1,500,400,'19931211','20160901',4.5),
+    (N'Осипчик',N'Н',N'Н',N'Вечерняя',N'Фпк',1,500,400,'19831216','20150901',7.7),
+    (N'Белый',N'С',N'С',N'Вечерняя',N'Фпк',2,450,370,'19870627','20150901',6.7),
+    (N'Ботяновский',N'А',N'С',N'Вечерняя',N'Фпк',2,450,370,'19870723','20150901',7.6),
+    (N'Слободницкий',N'С',N'А',N'Вечерняя',N'Фпк',2,450,370,'19870803','20150901',6.7),
+    (N'Рогатка',N'П',N'Р',N'Очная',N'Фпм',1,500,450,'19861027','20160901',7.4),
+    (N'Федоренко',N'П',N'Р',N'Очная',N'Фпм',1,500,450,'19950426','20160901',5.6),
+    (N'Зингель',N'П',N'В',N'Очная',N'Фпм',2,500,450,'19900425','20150901',3.4),
+    (N'Михеенок',N'Л',N'Н',N'Очная',N'Фпм',2,500,450,'19890313','20150901',5.3),
+    (N'Савицкая',N'Л',N'Н',N'Очная',N'Фпм',3,450,400,'19950705','20140901',7.7),
+    (N'Ковальчук',N'О',N'Е',N'Заочная',N'Фпм',1,350,100,'19640523','20160901',7.6),
+    (N'Заболотная',N'Л',N'И',N'Заочная',N'Фпм',1,350,100,'19860914','20160901',4.7),
+    (N'Ковриго',N'И',NULL,N'Заочная',N'Фпм',2,360,120,'19920301','20150901',7.7),
+    (N'Шарапо',N'М',NULL,N'Заочная',N'Фпм',2,360,120,'19970325','20150901',8.7),
+    (N'Сафроненко',N'Н',N'Л',N'Заочная',N'Фпм',3,370,130,'19920525','20140901',7.7),
+    (N'Зайцева',N'Т',N'Я',N'Заочная',N'Фпм',3,370,130,'19940725','20140901',5.6);
+
+CREATE TABLE teachers (
+  id INT NOT NULL IDENTITY(1,1),
+  surname NVARCHAR(25) NOT NULL,
+  first_name NVARCHAR(25) NOT NULL,
+  second_name NVARCHAR(25),
+  subject NVARCHAR(150),
+  form NVARCHAR(10) NOT NULL DEFAULT 'Очная',
+  faculty NVARCHAR(10) NOT NULL DEFAULT 'Фпм',
+  cours INT DEFAULT 1 NOT NULL,
+  hours INT DEFAULT NULL,
+  birthday_date DATE,
+  start_work_date DATE,
+  CONSTRAINT pk_teachers PRIMARY KEY (id)
+);
+
+INSERT INTO teachers VALUES
+    (N'Скворцов',N'К',NULL,N'Дифференциальные исчисления',N'Очная',N'Фпм',1,150,'19831212','20160901'),
+    (N'Скворцов',N'К',NULL,N'Геометрия и алгебра',N'Очная',N'Фпм',1,200,'19831212','20160901'),
+    (N'Сидоренко',N'Л',N'К',N'Теория вероятности',N'Очная',N'Фпм',1,100,'19831212','20160901'),
+    (N'Скворцов',N'К',NULL,N'Дифференциальные исчисления',N'Заочная',N'Фпм',1,34,'19831212','20160901'),
+    (N'Сидоренко',N'Л',N'К',N'Геометрия и алгебра',N'Заочная',N'Фпм',1,50,'19831212','20160901'),
+    (N'Сидоренко',N'Л',N'К',N'Теория вероятности',N'Заочная',N'Фпм',1,16,'19831212','20160901'),
+    (N'Круглов',N'К',N'Д',N'Теория множеств',N'Очная',N'Фпм',2,150,'19860825','20140901'),
+    (N'Круглов',N'К',N'Д',N'Методы численного анализа',N'Очная',N'Фпм',2,150,'19860825','20140901'),
+    (N'Загорова',N'К',N'Д',N'Прикладная статистика',N'Очная',N'Фпм',2,150,'19791005','20100901'),
+    (N'Круглов',N'К',N'Д',N'Теория множеств',N'Заочная',N'Фпм',2,40,'19860825','20140901'),
+    (N'Круглов',N'К',N'Д',N'Методы численного анализа',N'Заочная',N'Фпм',2,40,'19860825','20140901'),
+    (N'Загорова',N'К',N'Д',N'Прикладная статистика',N'Заочная',N'Фпм',2,40,'19791005','20100901'),
+    (N'Зуров',N'П',NULL,N'Философия',N'Очная',N'Фпм',3,50,'19780712','20160901'),
+    (N'Зуров',N'П',NULL,N'Социология',N'Очная',N'Фпм',3,50,'19780712','20160901'),
+    (N'Сидоренко',N'Л',N'К',N'Методы машинного обучения',N'Очная',N'Фпм',3,150,'19831212','20160901');
+
+SELECT surname FROM students 
+WHERE surname LIKE N'%б%' OR surname LIKE N'%о%';
+
+SELECT * FROM students
+WHERE surname LIKE N'К%' AND second_name IS NULL;
+
+SELECT * FROM students
+WHERE LEN(surname) >= 8;
+
+SELECT * FROM students
+WHERE LEN(surname) != 7 AND surname LIKE N'%а%';
+
+SELECT surname,
+       first_name,
+       second_name,
+       faculty,
+       cours,
+       form
+FROM students
+WHERE faculty LIKE N'Фпм' AND cours IN (1,2)
+ORDER BY second_name ASC;
+
+SELECT surname,
+       first_name,
+       second_name,
+       faculty,
+       form,
+       exm 
+FROM students
+WHERE faculty LIKE N'Фпк' AND form LIKE N'Заочная' AND exm > 6
+ORDER BY exm DESC;
+
+SELECT DISTINCT surname,
+                first_name,
+                second_name,
+                faculty,
+                form
+FROM teachers
+WHERE faculty LIKE N'Фпм'
+ORDER BY form, surname ASC;
+
+SELECT DISTINCT surname, 
+                first_name, 
+                second_name, 
+                faculty, 
+                cours, 
+                subject,
+                hours 
+FROM teachers
+WHERE faculty LIKE N'Фпм' AND cours = 1 AND hours > 100;
+
+SELECT DISTINCT surname,
+                first_name, 
+                second_name, 
+                start_work_date, 
+DATEDIFF (YEAR, start_work_date, GETDATE()) AS experience
+FROM teachers
+WHERE DATEDIFF (YEAR, start_work_date, GETDATE()) > 3 AND second_name IS NULL;
+
+SELECT subject,
+       surname,
+       first_name,
+       second_name,
+       form,
+       faculty,
+       cours,
+       hours
+FROM teachers 
+WHERE faculty LIKE N'Фпм' AND cours = 3;
+
+SELECT subject,
+       faculty,
+       hours, 
+       cours, 
+       form,
+       surname,
+       first_name,
+       second_name
+FROM teachers
+WHERE faculty LIKE N'Фпм' AND hours > 100;
+
+SELECT subject,
+       faculty, 
+       cours,
+       form, 
+       surname, 
+       first_name, 
+       second_name 
+FROM teachers
+WHERE second_name IS NULL;
+
+SELECT DISTINCT surname,
+                first_name,
+                second_name,
+DATEDIFF (YEAR, birthday_date, GETDATE()) AS age
+FROM teachers
+WHERE DATEDIFF (YEAR, birthday_date, GETDATE()) > 30;
+
+SELECT DISTINCT surname,
+                first_name,
+                second_name,
+DATEDIFF (YEAR, birthday_date, GETDATE()) AS age
+FROM teachers
+WHERE DATEDIFF (YEAR, birthday_date, GETDATE()) BETWEEN 35 AND 40
+ORDER BY surname ASC;
+
+SELECT DISTINCT surname,
+                first_name,
+                second_name, 
+                birthday_date 
+FROM teachers
+WHERE MONTH (birthday_date) = 10
+ORDER BY birthday_date ASC;

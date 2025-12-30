@@ -1,0 +1,96 @@
+CREATE TABLE students(
+  id INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+  name NVARCHAR(20) NOT NULL,
+  surname NVARCHAR(20) NOT NULL,
+  second_name NVARCHAR(20),
+  birthday NVARCHAR(20) NOT NULL,
+  numb_group INT NOT NULL
+);
+
+INSERT students VALUES
+    (N'П',N'Федоренко',N'Р','25.12.1997',1),
+    (N'О',N'Зингел',N'','25.12.1985',1),
+    (N'Н',N'Савицкая',N'','22.09.1987',2),
+    (N'М',N'Ковальчук',N'Е','17.06.1992',2),
+    (N'Т',N'Ковриго',N'Р','13.05.1992',3),
+    (N'Н',N'Шарапо',N'','14.08.1992',3);
+
+CREATE TABLE groups(
+  id INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+  name_group NVARCHAR(20) NOT NULL,
+  cours INT NOT NULL
+);
+
+INSERT groups VALUES 
+    (N'По-135',1),
+    (N'По-235',2),
+    (N'По-335',3);
+
+CREATE TABLE subjects(
+  id INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+  name_sub NVARCHAR(50) NOT NULL,
+  hours INT NOT NULL
+);
+
+INSERT subjects VALUES 
+    (N'Физика',200),
+    (N'Математика',120),
+    (N'Основы алгоритмизации',70),
+    (N'Проектирование бд',130),
+    (N'Средства визуального программирования',90),
+    (N'Объектно-ориентированное программирование',70);
+
+CREATE TABLE plans(
+  id INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+  name_gr INT NOT NULL,
+  name_sb INT NOT NULL
+);
+
+INSERT plans VALUES 
+    (1,1),
+    (2,2),
+    (3,3),
+    (1,4),
+    (2,5),
+    (3,6);
+
+ALTER TABLE students ADD CONSTRAINT fk_to_students 
+FOREIGN KEY (numb_group) REFERENCES groups(id);
+
+ALTER TABLE plans ADD CONSTRAINT fk_to_plans_2 
+FOREIGN KEY (name_sb) REFERENCES subjects(id);
+
+ALTER TABLE plans ADD CONSTRAINT fk_to_plans 
+FOREIGN KEY (name_gr) REFERENCES groups(id);
+
+SELECT students.id,
+       name,
+       surname,
+       second_name,
+       birthday,
+       groups.name_group,
+       groups.cours 
+FROM students
+JOIN groups ON groups.id = students.numb_group;
+
+SELECT plans.id,
+       name_sub,
+       cours,
+       hours 
+FROM plans
+JOIN groups ON groups.id = plans.name_gr
+JOIN subjects ON subjects.id = plans.name_sb;
+
+UPDATE groups SET name_group = N'По-134' WHERE id = 1;
+
+DELETE FROM groups WHERE name_group = 'По-135';
+
+UPDATE subjects SET hours = hours + 30 WHERE id IN (5,6);
+
+ALTER TABLE subjects ADD status NVARCHAR(25);
+
+UPDATE subjects SET status = N'Зачет' WHERE id IN (3);
+
+UPDATE subjects SET status = N'Экзамен' WHERE id IN (1,2,4,5,6);
+
+ALTER TABLE students DROP COLUMN second_name;

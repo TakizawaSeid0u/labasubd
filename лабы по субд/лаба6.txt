@@ -1,0 +1,250 @@
+CREATE TABLE students (
+  id INT NOT NULL IDENTITY(1,1),
+  surname NVARCHAR(25) NOT NULL,
+  first_name NVARCHAR(25) NOT NULL,
+  second_name NVARCHAR(25),
+  form NVARCHAR(10) NOT NULL DEFAULT N'Очная',
+  faculty NVARCHAR(10) NOT NULL DEFAULT N'Фпм',
+  cours INT NOT NULL DEFAULT 1,
+  all_hours INT DEFAULT NULL,
+  inclass_hours INT DEFAULT NULL,
+  birthday_date DATE,
+  in_date DATE,
+  exm FLOAT DEFAULT NULL,
+  CONSTRAINT pk_students PRIMARY KEY (id)
+);
+
+INSERT INTO students (surname, first_name, second_name, form, faculty, cours, all_hours, inclass_hours, birthday_date, in_date, exm) VALUES
+  (N'Стрынгель', N'К', NULL, N'Заочная', N'Фпк', 1, 300, 100, '1983-12-12', '2016-09-01', 8),
+  (N'Козлова', N'Д', N'Е', N'Заочная', N'Фпк', 2, 300, 100, '1983-10-12', '2015-09-01', 8.4),
+  (N'Федоров', N'Н', N'Н', N'Заочная', N'Фпк', 3, 300, 100, '1981-12-07', '2014-09-01', 7),
+  (N'Рингель', N'П', N'О', N'Заочная', N'Фпк', 3, 300, 100, '1973-02-15', '2016-09-01', 8),
+  (N'Бежик', N'Н', N'Н', N'Вечерняя', N'Фпк', 1, 500, 400, '1993-12-11', '2016-09-01', 4.5),
+  (N'Осипчик', N'Н', N'Н', N'Вечерняя', N'Фпк', 1, 500, 400, '1983-12-16', '2015-09-01', 7.7),
+  (N'Белый', N'С', N'С', N'Вечерняя', N'Фпк', 2, 450, 370, '1987-06-27', '2015-09-01', 6.7),
+  (N'Ботяновский', N'А', N'С', N'Вечерняя', N'Фпк', 2, 450, 370, '1987-07-23', '2015-09-01', 7.6),
+  (N'Слободницкий', N'С', N'А', N'Вечерняя', N'Фпк', 2, 450, 370, '1987-08-03', '2015-09-01', 6.7),
+  (N'Рогатка', N'П', N'Р', N'Очная', N'Фпм', 1, 500, 450, '1986-10-27', '2016-09-01', 7.4),
+  (N'Федоренко', N'П', N'Р', N'Очная', N'Фпм', 1, 500, 450, '1995-04-26', '2016-09-01', 5.6),
+  (N'Зингель', N'П', N'В', N'Очная', N'Фпм', 2, 500, 450, '1990-04-25', '2015-09-01', 3.4),
+  (N'Михеенок', N'Л', N'Н', N'Очная', N'Фпм', 2, 500, 450, '1989-03-13', '2015-09-01', 5.3),
+  (N'Савицкая', N'Л', N'Н', N'Очная', N'Фпм', 3, 450, 400, '1995-07-05', '2014-09-01', 7.7),
+  (N'Ковальчук', N'О', N'Е', N'Заочная', N'Фпм', 1, 350, 100, '1964-05-23', '2016-09-01', 7.6),
+  (N'Заболотная', N'Л', N'И', N'Заочная', N'Фпм', 1, 350, 100, '1986-09-14', '2016-09-01', 4.7),
+  (N'Ковриго', N'И', NULL, N'Заочная', N'Фпм', 2, 360, 120, '1992-03-01', '2015-09-01', 7.7),
+  (N'Шарапо', N'М', NULL, N'Заочная', N'Фпм', 2, 360, 120, '1997-03-25', '2015-09-01', 8.7),
+  (N'Сафроненко', N'Н', N'Л', N'Заочная', N'Фпм', 3, 370, 130, '1992-05-25', '2014-09-01', 7.7),
+  (N'Зайцева', N'Т', N'Я', N'Заочная', N'Фпм', 3, 370, 130, '1994-07-25', '2014-09-01', 5.6);
+
+CREATE TABLE teachers (
+  id INT NOT NULL IDENTITY(1,1),
+  surname NVARCHAR(25) NOT NULL,
+  first_name NVARCHAR(25) NOT NULL,
+  second_name NVARCHAR(25),
+  subject NVARCHAR(150),
+  form NVARCHAR(10) NOT NULL DEFAULT N'Очная',
+  faculty NVARCHAR(10) NOT NULL DEFAULT N'Фпм',
+  cours INT DEFAULT 1 NOT NULL,
+  hours INT DEFAULT NULL,
+  birthday_date DATE,
+  start_work_date DATE,
+  CONSTRAINT pk_teachers PRIMARY KEY (id)
+);
+
+INSERT INTO teachers (surname, first_name, second_name, subject, form, faculty, cours, hours, birthday_date, start_work_date) VALUES
+  (N'Скворцов', N'К', NULL, N'Дифференциальные исчисления', N'Очная', N'Фпм', 1, 150, '1983-12-12', '2016-09-01'),
+  (N'Скворцов', N'К', NULL, N'Геометрия и алгебра', N'Очная', N'Фпм', 1, 200, '1983-12-12', '2016-09-01'),
+  (N'Сидоренко', N'Л', N'К', N'Теория вероятности', N'Очная', N'Фпм', 1, 100, '1983-12-12', '2016-09-01'),
+  (N'Скворцов', N'К', NULL, N'Дифференциальные исчисления', N'Заочная', N'Фпм', 1, 34, '1983-12-12', '2016-09-01'),
+  (N'Сидоренко', N'Л', N'К', N'Геометрия и алгебра', N'Заочная', N'Фпм', 1, 50, '1983-12-12', '2016-09-01'),
+  (N'Сидоренко', N'Л', N'К', N'Теория вероятности', N'Заочная', N'Фпм', 1, 16, '1983-12-12', '2016-09-01'),
+  (N'Круглов', N'К', N'Д', N'Теория множеств', N'Очная', N'Фпм', 2, 150, '1986-08-25', '2014-09-01'),
+  (N'Круглов', N'К', N'Д', N'Методы численного анализа', N'Очная', N'Фпм', 2, 150, '1986-08-25', '2014-09-01'),
+  (N'Загорова', N'К', N'Д', N'Прикладная статистика', N'Очная', N'Фпм', 2, 150, '1979-10-05', '2010-09-01'),
+  (N'Круглов', N'К', N'Д', N'Теория множеств', N'Заочная', N'Фпм', 2, 40, '1986-08-25', '2014-09-01'),
+  (N'Круглов', N'К', N'Д', N'Методы численного анализа', N'Заочная', N'Фпм', 2, 40, '1986-08-25', '2014-09-01'),
+  (N'Загорова', N'К', N'Д', N'Прикладная статистика', N'Заочная', N'Фпм', 2, 40, '1979-10-05', '2010-09-01'),
+  (N'Зуров', N'П', NULL, N'Философия', N'Очная', N'Фпм', 3, 50, '1978-07-12', '2016-09-01'),
+  (N'Зуров', N'П', NULL, N'Социология', N'Очная', N'Фпм', 3, 50, '1978-07-12', '2016-09-01'),
+  (N'Сидоренко', N'Л', N'К', N'Методы машинного обучения', N'Очная', N'Фпм', 3, 150, '1983-12-12', '2016-09-01');
+
+CREATE TABLE subjects (
+  subject_id INT IDENTITY(1,1),
+  subject_name NVARCHAR(200) NOT NULL,
+  hours_count INT NOT NULL,
+  CONSTRAINT pk_subjects PRIMARY KEY (subject_id)
+);
+
+INSERT INTO subjects (subject_name, hours_count) VALUES
+  (N'Физика', 200),
+  (N'Математика', 120),
+  (N'Основы алгоритмизации', 70),
+  (N'Проектирование бд', 130),
+  (N'Средства визуального программирования', 90),
+  (N'Объектно-ориентированное программирование', 70);
+
+CREATE TRIGGER student_exam_update
+ON students
+AFTER UPDATE
+AS
+BEGIN
+  SET NOCOUNT ON;
+
+  IF UPDATE(exm)
+  BEGIN
+    DECLARE @faculty NVARCHAR(10);
+    DECLARE @old_avg FLOAT;
+    DECLARE @new_avg FLOAT;
+
+    SELECT TOP (1) @faculty = faculty FROM inserted;
+
+    SELECT @old_avg = AVG(d.exm)
+    FROM deleted d
+    WHERE d.exm IS NOT NULL AND d.id IS NOT NULL AND d.id IN (SELECT id FROM deleted);
+
+    SELECT @new_avg = (
+      SELECT AVG(s.exm)
+      FROM students s
+      WHERE s.faculty = @faculty AND s.exm IS NOT NULL
+    );
+
+    IF @old_avg IS NULL SET @old_avg = 0;
+    IF @new_avg IS NULL SET @new_avg = 0;
+
+    IF @new_avg > @old_avg
+      PRINT N'Средний балл повысился';
+    ELSE IF @new_avg < @old_avg
+      PRINT N'Средний балл снизился';
+    ELSE
+      PRINT N'Средний балл не изменился';
+  END
+END;
+
+CREATE TABLE counts (
+  count_form INT DEFAULT 0,
+  count_stud INT DEFAULT 0
+);
+
+INSERT INTO counts (count_form, count_stud)
+VALUES (
+  (SELECT COUNT(DISTINCT form) FROM students),
+  (SELECT COUNT(*) FROM students)
+);
+
+CREATE TRIGGER student_insert
+ON students
+AFTER INSERT
+AS
+BEGIN
+  SET NOCOUNT ON;
+
+  DECLARE @new_forms_count INT = 0;
+  DECLARE @inserted_count INT;
+
+  SELECT @inserted_count = COUNT(*) FROM inserted;
+
+  UPDATE counts SET count_stud = count_stud + @inserted_count;
+
+  ;WITH new_forms AS (
+    SELECT DISTINCT i.form
+    FROM inserted i
+    WHERE NOT EXISTS (SELECT 1 FROM students s WHERE s.form = i.form AND s.id NOT IN (SELECT id FROM inserted))
+  )
+  SELECT @new_forms_count = COUNT(*) FROM new_forms;
+
+  IF @new_forms_count > 0
+    UPDATE counts SET count_form = count_form + @new_forms_count;
+END;
+
+CREATE TRIGGER student_form_update
+ON students
+AFTER UPDATE
+AS
+BEGIN
+  SET NOCOUNT ON;
+
+  IF UPDATE(form)
+  BEGIN
+    DECLARE @old_form NVARCHAR(10);
+    DECLARE @new_form NVARCHAR(10);
+
+    SELECT TOP (1) @old_form = form FROM deleted;
+    SELECT TOP (1) @new_form = form FROM inserted;
+
+    IF NOT EXISTS (SELECT 1 FROM students WHERE form = @old_form)
+    BEGIN
+      UPDATE counts SET count_form = count_form - 1;
+      PRINT N'Форма ' + @old_form + N' удалена, так как больше не используется.';
+    END
+
+    IF (SELECT COUNT(*) FROM students WHERE form = @new_form) = 1
+    BEGIN
+      UPDATE counts SET count_form = count_form + 1;
+      PRINT N'Добавлена новая форма ' + @new_form;
+    END
+  END
+END;
+
+CREATE TRIGGER student_delete
+ON students
+AFTER DELETE
+AS
+BEGIN
+  SET NOCOUNT ON;
+
+  DECLARE @deleted_count INT;
+  DECLARE @deleted_form NVARCHAR(10);
+
+  SELECT TOP (1) @deleted_form = form FROM deleted;
+  SELECT @deleted_count = COUNT(*) FROM deleted;
+
+  UPDATE counts SET count_stud = count_stud - @deleted_count;
+
+  IF NOT EXISTS (SELECT 1 FROM students WHERE form = @deleted_form)
+  BEGIN
+    UPDATE counts SET count_form = count_form - 1;
+    PRINT N'Форма ' + @deleted_form + N' удалена, так как больше не используется.';
+  END
+END;
+
+CREATE VIEW view_students_fpk AS
+SELECT
+  surname AS фамилия,
+  first_name AS имя,
+  second_name AS отчество,
+  cours AS курс,
+  form AS форма
+FROM students
+WHERE faculty = N'Фпк';
+
+CREATE VIEW view_hours_zaochnaya AS
+SELECT
+  faculty AS факультет,
+  cours AS курс,
+  SUM(all_hours) AS часы
+FROM students
+WHERE form = N'Заочная'
+GROUP BY faculty, cours;
+
+CREATE VIEW view_otlichniki AS
+SELECT
+  faculty AS факультет,
+  cours AS курс,
+  form AS форма,
+  COUNT(*) AS количество_отличников
+FROM students
+WHERE exm > 8
+GROUP BY faculty, cours, form;
+
+CREATE VIEW view_looser_students AS
+SELECT
+  surname AS фамилия,
+  first_name AS имя,
+  second_name AS отчество,
+  faculty AS факультет,
+  cours AS курс,
+  form AS форма,
+  exm AS средний_балл,
+  (SELECT AVG(s2.exm) FROM students s2 WHERE s2.exm < 6) AS средний_балл_ниже_6
+FROM students
+WHERE exm < 6;
